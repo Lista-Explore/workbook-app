@@ -23,7 +23,8 @@ export const scoredText = {
     // attributes (turning them into list markup and truncating the attribute).
     // Encoded, it is one inert token that survives any editor round trip.
     wrapper.dataset.templateEnc = encodeURIComponent(field.template || "");
-    wrapper.appendChild(createLabel(field, null));
+    const label = createLabel(field, null);
+    if (label) wrapper.appendChild(label);
 
     const variant = field.variant === "callout" ? "callout" : "prompt";
     const box = document.createElement("div");

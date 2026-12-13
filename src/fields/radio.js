@@ -4,7 +4,8 @@ import { slugify } from "../core/id-generator.js";
 export const radio = {
   render(field, value) {
     const wrapper = createWrapper(field);
-    wrapper.appendChild(createLabel(field, null));
+    const label = createLabel(field, null);
+    if (label) wrapper.appendChild(label);
 
     const group = document.createElement("div");
     group.className = "wb-radio-group";

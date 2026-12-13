@@ -19,7 +19,8 @@ export const dropdown = {
     if (value != null) select.value = value;
 
     const wrapper = createWrapper(field);
-    wrapper.appendChild(createLabel(field, field.id));
+    const label = createLabel(field, field.id);
+    if (label) wrapper.appendChild(label);
     wrapper.appendChild(select);
     wrapper.appendChild(createErrorSlot(field));
     return wrapper;

@@ -61,7 +61,8 @@ function applyCommand(editor, command, value = null, getSavedRange = () => null)
 export const richText = {
   render(field, value) {
     const wrapper = createWrapper(field);
-    wrapper.appendChild(createLabel(field, field.id));
+    const label = createLabel(field, field.id);
+    if (label) wrapper.appendChild(label);
 
     const toolbar = document.createElement("div");
     toolbar.className = "wb-rich-text-toolbar";

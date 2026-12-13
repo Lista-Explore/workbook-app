@@ -38,7 +38,8 @@ export const scoreboard = {
     const entered = value && typeof value === "object" && !Array.isArray(value) ? value : {};
 
     const wrapper = createWrapper(field);
-    wrapper.appendChild(createLabel(field, null));
+    const label = createLabel(field, null);
+    if (label) wrapper.appendChild(label);
 
     const scroll = el("div", "wb-table-scroll");
     const table = el("table", "wb-scoreboard-table");

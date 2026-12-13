@@ -494,11 +494,11 @@ details.wb-section:not([open]) > .wb-section-fields {
 /* Rich content is shared by preview and published workbooks. These selectors
    include .lms-workbook so LMS theme styles don't accidentally win after
    the pasted HTML is embedded in a course page. */
-.lms-workbook .wb-content { font-family: var(--font-family, 'DM Sans', Arial, sans-serif); color: var(--color-primary, #103049); font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+.lms-workbook .wb-content { font-family: var(--font-family, 'DM Sans', Arial, sans-serif); color: var(--savanna-fit-primary); font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
 .lms-workbook .wb-content p { margin: 0 0 10px; }
 .lms-workbook .wb-content img { display: block !important; max-width: 100% !important; height: auto !important; }
 .lms-workbook .wb-content figure { margin: 0; max-width: 100%; }
-.lms-workbook .wb-content figure figcaption { padding: 1em .5em; margin: 0; background: #f9f9f9; }
+.lms-workbook .wb-content figure figcaption { padding: 1em .5em; margin: 0; background: var(--savanna-fit-light-background); }
 .lms-workbook .wb-content .se-component { display: flex !important; max-width: 100%; margin: 0 0 10px; padding: 1px; }
 .lms-workbook .wb-content .se-image-container { width: auto; height: auto; max-width: 100%; }
 .lms-workbook .wb-content .__se__float-left { justify-content: flex-start; float: left; margin-right: 4px; }
@@ -507,40 +507,40 @@ details.wb-section:not([open]) > .wb-section-fields {
 .lms-workbook .wb-content .__se__float-center > figure { margin-left: auto !important; margin-right: auto !important; }
 .lms-workbook .wb-content .__se__float-none { justify-content: flex-start; float: none; }
 .lms-workbook .wb-content table { width: 100%; table-layout: fixed; border-collapse: collapse; max-width: 100%; }
-.lms-workbook .wb-content td, .lms-workbook .wb-content th { border: 1px solid #ccc; padding: 6px; }
-.lms-workbook .wb-content blockquote { border-left: 5px solid var(--color-primary, #103049); background: var(--color-primary-80, #cfd6db); margin: 12px 0; padding: 12px 16px; }
+.lms-workbook .wb-content td, .lms-workbook .wb-content th { border: 1px solid var(--savanna-fit-primary-80); padding: 6px; }
+.lms-workbook .wb-content blockquote { border-left: 5px solid var(--savanna-fit-primary); background: var(--savanna-fit-primary-80); margin: 12px 0; padding: 12px 16px; }
 .lms-workbook .wb-content blockquote > :last-child { margin-bottom: 0; }
-.lms-workbook .wb-content pre { display: block; padding: 12px 16px; margin: 0 0 12px; font-family: inherit; color: inherit; line-height: 1.4; background-color: var(--color-primary-80, #cfd6db); border: 0; border-left: 5px solid var(--color-primary, #103049); border-radius: 0; white-space: pre-wrap; word-wrap: break-word; }
+.lms-workbook .wb-content pre { display: block; padding: 12px 16px; margin: 0 0 12px; font-family: inherit; color: inherit; line-height: 1.4; background-color: var(--savanna-fit-primary-80); border: 0; border-left: 5px solid var(--savanna-fit-primary); border-radius: 0; white-space: pre-wrap; word-wrap: break-word; }
 .lms-workbook .wb-content blockquote pre { padding: 0; border: 0; background: transparent; }
-.lms-workbook .wb-content .important-to-remember { background: var(--color-tertiary-80, #F0F9CC); border-left-color: var(--color-tertiary, #B4E000); }
+.lms-workbook .wb-content .important-to-remember { background: var(--savanna-fit-tertiary-80); border-left-color: var(--savanna-fit-tertiary); }
 /* Reference callouts. The same author-selected classes survive HTML export,
    LMS hydration and browser-based PDF rendering. All colours are brand tokens. */
 :is(.lms-workbook .wb-content, .sun-editor) .__se__savanna-prompt,
 :is(.lms-workbook .wb-content, .sun-editor) .__se__savanna-important {
   padding: 12px 16px;
-  background: var(--color-primary-80, #cfd6db);
-  border-left: 5px solid var(--color-primary, #103049);
-  color: var(--color-primary, #103049);
+  background: var(--savanna-fit-primary-80);
+  border-left: 5px solid var(--savanna-fit-primary);
+  color: var(--savanna-fit-primary);
 }
 :is(.lms-workbook .wb-content, .sun-editor) .__se__savanna-important {
-  background: var(--color-tertiary-80, #F0F9CC);
-  border-left-color: var(--color-tertiary, #B4E000);
+  background: var(--savanna-fit-tertiary-80);
+  border-left-color: var(--savanna-fit-tertiary);
 }
 :is(.lms-workbook .wb-content, .sun-editor) :is(.__se__savanna-dev, .__se__savanna-clara, .__se__savanna-worth, .__se__savanna-remember) {
   display: inline-block;
   border-radius: 6px;
   padding: 3px 9px;
   font-weight: 700;
-  color: var(--color-primary, #103049);
-  background: var(--color-secondary-40, #8EAEF4);
+  color: var(--savanna-fit-primary);
+  background: var(--savanna-fit-secondary-40);
 }
-:is(.lms-workbook .wb-content, .sun-editor) .__se__savanna-clara { background: var(--color-accent-60, #ECBAD6); }
-:is(.lms-workbook .wb-content, .sun-editor) .__se__savanna-worth { background: var(--color-primary-60, #9facb6); }
-:is(.lms-workbook .wb-content, .sun-editor) .__se__savanna-remember { background: var(--color-tertiary-40, #D2EC66); }
+:is(.lms-workbook .wb-content, .sun-editor) .__se__savanna-clara { background: var(--savanna-fit-accent-60); }
+:is(.lms-workbook .wb-content, .sun-editor) .__se__savanna-worth { background: var(--savanna-fit-primary-60); }
+:is(.lms-workbook .wb-content, .sun-editor) .__se__savanna-remember { background: var(--savanna-fit-tertiary-40); }
 .lms-workbook .wb-content ul { list-style: disc; margin: 0 0 10px; padding-left: 2em; }
 .lms-workbook .wb-content ol { list-style: decimal; margin: 0 0 10px; padding-left: 2em; }
-.lms-workbook .wb-content a { color: #004cff; text-decoration: none; }
-.lms-workbook .wb-content a:hover, .lms-workbook .wb-content a:focus { color: #0093ff; text-decoration: underline; }
+.lms-workbook .wb-content a { color: var(--savanna-fit-digital-blue); text-decoration: none; }
+.lms-workbook .wb-content a:hover, .lms-workbook .wb-content a:focus { color: var(--savanna-fit-secondary-hover); text-decoration: underline; }
 .lms-workbook .wb-content sub, .lms-workbook .wb-content sup { font-size: 75%; line-height: 0; }
 .lms-workbook .wb-content sub { vertical-align: sub; }
 .lms-workbook .wb-content sup { vertical-align: super; }
@@ -553,11 +553,11 @@ details.wb-section:not([open]) > .wb-section-fields {
 .lms-workbook .wb-content hr.__se__solid { border-style: solid none none; }
 .lms-workbook .wb-content hr.__se__dotted { border-style: dotted none none; }
 .lms-workbook .wb-content hr.__se__dashed { border-style: dashed none none; }
-.lms-workbook .wb-content .__se__p-bordered { border-top: 1px solid #b1b1b1; border-bottom: 1px solid #b1b1b1; padding: 4px 0; }
+.lms-workbook .wb-content .__se__p-bordered { border-top: 1px solid var(--savanna-fit-primary-60); border-bottom: 1px solid var(--savanna-fit-primary-60); padding: 4px 0; }
 .lms-workbook .wb-content .__se__p-spaced { letter-spacing: 1px; }
-.lms-workbook .wb-content .__se__p-neon { padding: 6px 4px; border: 2px solid #fff; border-radius: 6px; color: #fff; background: #000; font-style: italic; font-weight: 200; text-transform: uppercase; }
-.lms-workbook .wb-content .__se__t-shadow { text-shadow: -0.2px 0 #999, 0 0.2px #999, 0.2px 0 #999, 0 -0.2px #999; }
-.lms-workbook .wb-content .__se__t-code { padding: .2em .4em; border-radius: 6px; color: #666; background: rgba(27, 31, 35, .05); font-family: monospace; }
+.lms-workbook .wb-content .__se__p-neon { padding: 6px 4px; border: 2px solid var(--savanna-fit-light); border-radius: 6px; color: var(--savanna-fit-light); background: var(--savanna-fit-primary); font-style: italic; font-weight: 200; text-transform: uppercase; }
+.lms-workbook .wb-content .__se__t-shadow { text-shadow: -0.2px 0 var(--savanna-fit-primary-60), 0 0.2px var(--savanna-fit-primary-60), 0.2px 0 var(--savanna-fit-primary-60), 0 -0.2px var(--savanna-fit-primary-60); }
+.lms-workbook .wb-content .__se__t-code { padding: .2em .4em; border-radius: 6px; color: var(--savanna-fit-primary); background: var(--savanna-fit-primary-80); font-family: monospace; }
 
 /* Rich text answer field */
 

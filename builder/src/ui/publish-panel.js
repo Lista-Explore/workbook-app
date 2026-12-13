@@ -66,14 +66,14 @@ export function wrapLmsWorkbookHtml(workbookMarkup) {
     .split("\n")
     .map((line) => `        ${line}`)
     .join("\n");
-  return `<div style="border-radius: 10px; background-color: #103049; overflow: hidden; margin: 24px 0;">
-  <div style="height: 6px; background-color: #F79220;"></div>
+  return `<div style="border-radius: 10px; background-color: var(--savanna-fit-primary); overflow: hidden; margin: 24px 0;">
+  <div style="height: 6px; background-color: var(--savanna-fit-orange);"></div>
   <div style="padding: 20px;">
-    <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #F79220; margin-bottom: 10px;">
+    <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--savanna-fit-orange); margin-bottom: 10px;">
       Workbook
     </div>
-    <div style="color: #ffffff;">
-      <div style="background-color: #ffffff; border-radius: 8px; padding: 12px; color: #002b56;">
+    <div style="color: var(--savanna-fit-light);">
+      <div style="background-color: var(--savanna-fit-light); border-radius: 8px; padding: 12px; color: var(--savanna-fit-primary);">
 ${indentedWorkbook}
       </div>
     </div>

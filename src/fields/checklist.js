@@ -23,7 +23,8 @@ export const checklist = {
     const checked = new Set(Array.isArray(value) ? value : []);
     const dependsOn = field.dependsOn || [];
     const wrapper = createWrapper(field);
-    wrapper.appendChild(createLabel(field, null));
+    const label = createLabel(field, null);
+    if (label) wrapper.appendChild(label);
 
     const progress = document.createElement("div");
     progress.className = "wb-checklist-progress";

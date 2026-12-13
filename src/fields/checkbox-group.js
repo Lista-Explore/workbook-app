@@ -5,7 +5,8 @@ export const checkboxGroup = {
   render(field, value) {
     const selected = new Set(Array.isArray(value) ? value : []);
     const wrapper = createWrapper(field);
-    wrapper.appendChild(createLabel(field, null));
+    const label = createLabel(field, null);
+    if (label) wrapper.appendChild(label);
 
     const group = document.createElement("div");
     group.className = "wb-checkbox-group";

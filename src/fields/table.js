@@ -244,7 +244,8 @@ export const table = {
     const columns = safeColumns(field);
     const rows = Array.isArray(value) && value.length ? value : defaultRows(field);
     const wrapper = createWrapper(field);
-    wrapper.appendChild(createLabel(field));
+    const label = createLabel(field);
+    if (label) wrapper.appendChild(label);
 
     const scroll = document.createElement("div");
     scroll.className = "wb-table-scroll";

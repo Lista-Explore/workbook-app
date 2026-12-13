@@ -6,11 +6,35 @@
 @import url('./fontawesome/scss/brands.scss');
 
 :root {
+    /* Public LMS contract: published HTML must reference savanna-fit tokens. */
+    --savanna-fit-light: var(--color-light);
+    --savanna-fit-primary: var(--color-primary);
+    --savanna-fit-secondary: var(--color-secondary);
+    --savanna-fit-tertiary: var(--color-tertiary);
+    --savanna-fit-accent: var(--color-accent);
+    --savanna-fit-orange: var(--color-orange);
+    --savanna-fit-digital-blue: var(--color-digital-blue);
+    --savanna-fit-secondary-hover: var(--color-secondary-hover);
+    --savanna-fit-primary-40: var(--color-primary-40);
+    --savanna-fit-primary-60: var(--color-primary-60);
+    --savanna-fit-primary-80: var(--color-primary-80);
+    --savanna-fit-secondary-40: var(--color-secondary-40);
+    --savanna-fit-secondary-60: var(--color-secondary-60);
+    --savanna-fit-secondary-80: var(--color-secondary-80);
+    --savanna-fit-tertiary-40: var(--color-tertiary-40);
+    --savanna-fit-tertiary-60: var(--color-tertiary-60);
+    --savanna-fit-tertiary-80: var(--color-tertiary-80);
+    --savanna-fit-accent-40: var(--color-accent-40);
+    --savanna-fit-accent-60: var(--color-accent-60);
+    --savanna-fit-accent-80: var(--color-accent-80);
+    --savanna-fit-light-background: var(--color-light-background);
+
     --color-light: #ffffff;
     --color-primary: #103049;
     --color-secondary: #4278ec;
     --color-tertiary: #B4E000;
     --color-accent: #DF8CBB;
+    --color-orange: #F79220;
 
     --color-primary-hover: #40596d;
     --color-secondary-hover: #6893F0;

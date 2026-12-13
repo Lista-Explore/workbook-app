@@ -31,7 +31,8 @@ export const scale = {
     const answers = Array.isArray(value) ? value : [];
 
     const wrapper = createWrapper(field);
-    wrapper.appendChild(createLabel(field, null));
+    const label = createLabel(field, null);
+    if (label) wrapper.appendChild(label);
     if (field.description) wrapper.appendChild(el("p", "wb-scale-description", field.description));
 
     if (points.some((p) => p.label)) {

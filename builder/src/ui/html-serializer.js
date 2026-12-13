@@ -1,5 +1,5 @@
 // Format block structure without inserting whitespace into inline text or code.
-const BLOCKS = new Set(['div', 'section', 'article', 'header', 'footer', 'main', 'nav', 'aside', 'details', 'summary', 'fieldset', 'ul', 'ol', 'li', 'blockquote', 'table', 'thead', 'tbody', 'tfoot', 'tr', 'td', 'th', 'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
+const BLOCKS = new Set(['div', 'section', 'article', 'header', 'footer', 'main', 'nav', 'aside', 'details', 'summary', 'fieldset', 'figure', 'figcaption', 'ul', 'ol', 'li', 'blockquote', 'table', 'thead', 'tbody', 'tfoot', 'tr', 'td', 'th', 'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'label', 'input', 'textarea', 'select']);
 const PRESERVE = new Set(['pre', 'textarea', 'script', 'style']);
 
 export function serializeWorkbookHtml(element) {
@@ -23,5 +23,5 @@ export function serializeWorkbookHtml(element) {
     const opening = shell.slice(0, shell.indexOf('>') + 1);
     return `${indent}${opening}\n${elements.map(child => format(child, depth + 1)).join('\n')}\n${indent}</${tag}>`;
   }
-  return format(root, 0);
+  return format(root, 0).split("\n").filter((line) => line.trim()).join("\n");
 }

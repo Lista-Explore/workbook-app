@@ -31,16 +31,17 @@ export function renderSection(section, { values = {}, onFieldChange } = {}) {
     // must not rely on that attribute alone when the HTML is imported again.
     container.dataset.startCollapsed = String(Boolean(section.startCollapsed));
     if (!section.startCollapsed) container.open = true;
-    const summary = document.createElement("summary");
+    const summaryText = String(section.title || "").trim();
+    const summary = summaryText ? document.createElement("summary") : null;
     // "content-summary" is the LMS's own disclosure-banner class — reusing
     // it here (rather than inventing our own look) means this picks up that
     // design automatically wherever the host page's own stylesheet is
     // already loaded, with no new visual CSS of our own.
-    summary.className = "wb-section-title content-summary";
-    const titleWrap = document.createElement("div");
-    titleWrap.textContent = section.title || "";
-    summary.appendChild(titleWrap);
-    container.appendChild(summary);
+    if (summary) {
+      summary.className = "wb-section-title content-summary";
+      summary.textContent = summaryText;
+      container.appendChild(summary);
+    }
   }
 
   const renderColumns = (columnCount, columns) => {

@@ -18,6 +18,19 @@ describe('HTML export serialization', () => {
     const output = element(serializeWorkbookHtml(source));
     expect([...output.children].map(n => n.outerHTML)).toEqual([...source.children].map(n => n.outerHTML));
   });
+  it('formats nested field markup without blank output lines', () => {
+    const html = serializeWorkbookHtml(element('<div><div class="wb-field"><label>Question</label><input type="text"><div class="wb-field-error"></div></div></div>'));
+    expect(html).toBe('<div>\n  <div class="wb-field">\n    <label>Question</label>\n    <input type="text">\n    <div class="wb-field-error"></div>\n  </div>\n</div>');
+    expect(html.split("\n").every((line) => line.trim())).toBe(true);
+  });
+  it('does not render empty section summaries or field labels', async () => {
+    const { renderWorkbook } = await import('../../src/core/renderer.js');
+    const mount = document.createElement('div');
+    renderWorkbook({ id: 'blank', title: '', worksheets: [{ id: 'ws', title: 'Sheet', sections: [{ id: 's', title: '', fields: [{ id: 'q', type: 'short-text', label: '' }] }] }] }, mount);
+    expect(mount.querySelector('.wb-section-title')).toBeNull();
+    expect(mount.querySelector('.wb-field-label')).toBeNull();
+    expect(mount.querySelector('input')).not.toBeNull();
+  });
   it('escapes labels and option text through publish and DOM reconstruction', () => {
     const label = 'Use <img src=x onerror=alert(1)> & explain';
     const config = { id: 'safe', title: 'A < B & C', worksheets: [{ id: 'ws', title: 'Sheet', sections: [{ id: 's', title: 'Section', fields: [{ id: 'answer', type: 'radio', label, options: ['<b>literal</b>', 'A & B'] }] }] }] };
@@ -28,6 +41,14 @@ describe('HTML export serialization', () => {
     const field = domToConfig(root).worksheets[0].sections[0].fields[0];
     expect(field.label).toBe(label);
     expect(field.options).toEqual(config.worksheets[0].sections[0].fields[0].options);
+  });
+  it('publishes LMS wrapper colors only through savanna-fit variables', () => {
+    const html = workbookHtml({ id: 'colors', title: 'Colors', worksheets: [] });
+    expect(html).toContain('var(--savanna-fit-primary)');
+    expect(html).toContain('var(--savanna-fit-orange)');
+    expect(html).toContain('var(--savanna-fit-light)');
+    expect(html).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(/i);
+    expect(html).not.toContain('var(--color-');
   });
   it('is stable across repeated serialization', () => {
     const once = serializeWorkbookHtml(element('<div><div class="wb-content"><p>A &amp; B</p> <p> </p><ul><li>One</li><li>Two</li></ul></div></div>'));

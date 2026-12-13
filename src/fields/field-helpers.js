@@ -12,6 +12,7 @@ export function createWrapper(field) {
 }
 
 export function createLabel(field, forId) {
+  if (!String(field.label || "").trim() && !field.required) return null;
   const label = document.createElement("label");
   label.className = "wb-field-label";
   label.textContent = field.label || "";
@@ -47,7 +48,8 @@ export function applyCommonInputAttrs(input, field) {
 
 export function buildSimpleWrapper(field, inputEl) {
   const wrapper = createWrapper(field);
-  wrapper.appendChild(createLabel(field, field.id));
+  const label = createLabel(field, field.id);
+  if (label) wrapper.appendChild(label);
   wrapper.appendChild(inputEl);
   wrapper.appendChild(createErrorSlot(field));
   return wrapper;
