@@ -7,6 +7,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "check:lms-output": "node scripts/check-lms-output.mjs",
     "dev": "node server.cjs",
     "purge-cdn": "node scripts/purge-cdn.js",
     "build:runtime": "esbuild src/runtime-entry.js --bundle --format=iife --minify --outfile=src/dist/runtime.bundle.js"

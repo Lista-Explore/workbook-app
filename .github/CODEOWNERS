@@ -1,0 +1,9 @@
+# Default repository ownership. Replace or extend this with a maintained team
+# if repository ownership moves. Keep brand and runtime changes reviewed.
+* @Lista-Explore
+
+# High-risk publishing and brand contracts.
+/builder/src/ui/ @Lista-Explore
+/src/styles.css @Lista-Explore
+/builder/savanna-styles-FIT.css @Lista-Explore
+/docs/ @Lista-Explore

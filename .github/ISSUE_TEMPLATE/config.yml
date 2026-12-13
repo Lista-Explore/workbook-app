@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Project documentation
+    url: https://github.com/Lista-Explore/workbook-app/tree/main/docs
+    about: Read the architecture and colour-use rules before opening a request.

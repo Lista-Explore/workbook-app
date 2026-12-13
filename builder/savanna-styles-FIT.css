@@ -14,7 +14,12 @@
     --savanna-fit-accent: var(--color-accent);
     --savanna-fit-orange: var(--color-orange);
     --savanna-fit-digital-blue: var(--color-digital-blue);
+    --savanna-fit-primary-hover: var(--color-primary-hover);
     --savanna-fit-secondary-hover: var(--color-secondary-hover);
+    --savanna-fit-tertiary-hover: var(--color-tertiary-hover);
+    --savanna-fit-accent-hover: var(--color-accent-hover);
+    --savanna-fit-tertiary-darker: var(--color-tertiary-darker);
+    --savanna-fit-accent-darker: var(--color-accent-darker);
     --savanna-fit-primary-40: var(--color-primary-40);
     --savanna-fit-primary-60: var(--color-primary-60);
     --savanna-fit-primary-80: var(--color-primary-80);
@@ -28,6 +33,7 @@
     --savanna-fit-accent-60: var(--color-accent-60);
     --savanna-fit-accent-80: var(--color-accent-80);
     --savanna-fit-light-background: var(--color-light-background);
+    --savanna-fit-topic-border: var(--color-topic-border);
 
     --color-light: #ffffff;
     --color-primary: #103049;
@@ -48,6 +54,7 @@
     --color-secondary-60: #B3C9F7;
     --color-secondary-80: #D9E4FB;
     --color-tertiary-darker: #1a305e;
+    --color-accent-darker: #b27096;
     --color-tertiary-40: #D2EC66;
     --color-tertiary-60: #E1F399;
     --color-tertiary-80: #F0F9CC;
@@ -55,6 +62,7 @@
     --color-accent-60: #ECBAD6;
     --color-accent-80: #F2D1E4;
     --color-light-background: #cfd6db;
+    --color-topic-border: #4278ec;
 
     --font-family: 'DM Sans', sans-serif;
 
