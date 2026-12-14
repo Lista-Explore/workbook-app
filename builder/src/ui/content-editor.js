@@ -1,5 +1,4 @@
 import { repairContentHtmlSpacing, sanitizeContent } from "../../../src/fields/content.js";
-import { FIT_CONTENT_ELEMENTS } from "./fit-content-elements.js";
 
 const editors = new Set();
 const EDITOR_BUTTONS = [
@@ -131,7 +130,7 @@ function createEditor(textarea, field, onChange, { height = "260px", minHeight =
     height,
     minHeight,
     stickyToolbar: -1,
-    defaultStyle: "font-family: var(--font-family, 'DM Sans', sans-serif); font-size: 16px; color: var(--savanna-fit-primary);",
+    defaultStyle: "font-family: var(--font-family, 'DM Sans', sans-serif); font-size: 16px; color: var(--color-primary, #103049);",
     paragraphStyles: [
       { name: 'AI Prompt', class: '__se__savanna-prompt' },
       { name: 'Important to Remember', class: '__se__savanna-important' },
@@ -141,9 +140,6 @@ function createEditor(textarea, field, onChange, { height = "260px", minHeight =
       { name: "Clara's Example", class: '__se__savanna-clara', tag: 'span' },
       { name: 'Worth Knowing', class: '__se__savanna-worth', tag: 'span' },
       { name: 'Important to Remember', class: '__se__savanna-remember', tag: 'span' },
-      { name: 'FIT Tertiary Bold', class: 'bold-tertiary', tag: 'span' },
-      { name: 'FIT Accent Bold', class: 'bold-accent', tag: 'span' },
-      { name: 'FIT Secondary Bold', class: 'bold-secondary', tag: 'span' },
     ],
     fontSize: [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48, 72],
     formats: ["p", "div", "blockquote", "h1", "h2", "h3", "h4", "h5", "h6", "pre"],
@@ -153,24 +149,18 @@ function createEditor(textarea, field, onChange, { height = "260px", minHeight =
   });
   let lastHtml = "";
   let suppressSync = false;
-  let resizeActive = false;
-  let skipObserverSync = false;
   const sync = (html = editor.getContents()) => {
-    const clean = repairContentHtmlSpacing(html, { format: true });
+    const clean = repairContentHtmlSpacing(html);
     if (clean === lastHtml) return;
     lastHtml = clean;
     onChange(clean);
-  };
-  const syncFromDom = () => {
-    skipObserverSync = true;
-    sync(editor.core.context.element.wysiwyg.innerHTML);
   };
   const initialHtml = repairContentHtmlSpacing(field.html);
   editor.setContents(initialHtml);
   // SunEditor normalizes colgroups away during setContents(). Restore the
   // saved DOM snapshot so persisted column widths are visible in the Builder
   // itself after reload, not only in generated HTML/preview.
-  if (initialHtml.includes("<colgroup") || initialHtml.includes("class=") || initialHtml.includes("<details") || initialHtml.includes("<h>")) {
+  if (initialHtml.includes("<colgroup")) {
     suppressSync = true;
     editor.core.context.element.wysiwyg.innerHTML = initialHtml;
     lastHtml = initialHtml;
@@ -191,7 +181,7 @@ function createEditor(textarea, field, onChange, { height = "260px", minHeight =
     subtree: true,
   });
   editors.add({ editor, observer });
-  return { editor, observer, sync, syncFromDom };
+  return { editor, observer, sync };
 }
 
 function destroyEditor(instance) {
@@ -237,19 +227,6 @@ export function renderContentEditor(field, onChange) {
 
   const toolbar = document.createElement("div");
   toolbar.className = "builder-content-editor-actions";
-  const fitSelect = document.createElement("select");
-  fitSelect.className = "builder-fit-element-select";
-  fitSelect.setAttribute("aria-label", "Insert FIT content element");
-  const fitPlaceholder = document.createElement("option");
-  fitPlaceholder.value = "";
-  fitPlaceholder.textContent = "Insert FIT element";
-  fitSelect.appendChild(fitPlaceholder);
-  FIT_CONTENT_ELEMENTS.forEach(({ label }) => {
-    const option = document.createElement("option");
-    option.value = label;
-    option.textContent = label;
-    fitSelect.appendChild(option);
-  });
   const expandBtn = document.createElement("button");
   expandBtn.type = "button";
   expandBtn.className = "builder-content-expand-btn";
@@ -261,7 +238,6 @@ export function renderContentEditor(field, onChange) {
     inlineInstance.sync();
   }));
   toolbar.appendChild(expandBtn);
-  toolbar.appendChild(fitSelect);
   wrap.appendChild(toolbar);
 
   const textarea = document.createElement("textarea");
@@ -271,14 +247,6 @@ export function renderContentEditor(field, onChange) {
   queueMicrotask(() => {
     if (!wrap.isConnected) return;
     inlineInstance = createEditor(textarea, field, onChange);
-    fitSelect.addEventListener("change", () => {
-      const element = FIT_CONTENT_ELEMENTS.find(({ label }) => label === fitSelect.value);
-      if (!element || !inlineInstance) return;
-      const wysiwyg = inlineInstance.editor.core.context.element.wysiwyg;
-      wysiwyg.insertAdjacentHTML("beforeend", element.html);
-      inlineInstance.syncFromDom();
-      fitSelect.value = "";
-    });
   });
   return wrap;
 }
