@@ -7,7 +7,7 @@ export function sanitizeContent(html) {
     // Table column resizing is represented by a semantic colgroup.  Keep
     // these elements when content moves from SunEditor into BuilderState,
     // preview, LMS HTML, and PDF rendering.
-    ADD_TAGS: ["colgroup", "col"],
+    ADD_TAGS: ["colgroup", "col", "h"],
     ADD_ATTR: ["style"],
     FORBID_TAGS: ["input", "button", "textarea", "select", "form", "style"],
     FORBID_ATTR: ["contenteditable", "id"],
@@ -43,7 +43,7 @@ export function repairPdfTextSpacing(text) {
     .replace(/[ \t]{2,}/g, " ");
 }
 
-export function repairContentHtmlSpacing(html) {
+export function repairContentHtmlSpacing(html, { format = false } = {}) {
   const host = document.createElement("div");
   host.innerHTML = sanitizeContent(html);
   const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
@@ -52,7 +52,12 @@ export function repairContentHtmlSpacing(html) {
   nodes.forEach((node) => {
     node.textContent = repairPdfTextSpacing(node.textContent);
   });
-  return sanitizeContent(host.innerHTML);
+  const cleaned = sanitizeContent(host.innerHTML);
+  if (!format) return cleaned;
+  return cleaned.replace(
+    /(<\/?(?:div|p|h|h[1-6]|ul|ol|li|table|thead|tbody|tfoot|tr|td|th|figure|figcaption|details|summary|pre|blockquote|section|br)(?:\s[^>]*)?>)[ \t\r\n]*(?=<)/gi,
+    "$1\n",
+  );
 }
 
 export function migrateContentField(field) {

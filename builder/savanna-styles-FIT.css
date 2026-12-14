@@ -6,7 +6,7 @@
 @import url('./fontawesome/scss/brands.scss');
 
 :root {
-    /* Public LMS contract: published HTML must reference savanna-fit tokens. */
+    /* Public Builder/LMS contract. Published HTML references these tokens. */
     --savanna-fit-light: var(--color-light);
     --savanna-fit-primary: var(--color-primary);
     --savanna-fit-secondary: var(--color-secondary);
@@ -40,7 +40,8 @@
     --color-secondary: #4278ec;
     --color-tertiary: #B4E000;
     --color-accent: #DF8CBB;
-    --color-orange: #F79220;
+    --color-digital-blue: #2b67ea;
+    --color-orange: #f79220;
 
     --color-primary-hover: #40596d;
     --color-secondary-hover: #6893F0;
@@ -53,11 +54,11 @@
     --color-secondary-40: #8EAEF4;
     --color-secondary-60: #B3C9F7;
     --color-secondary-80: #D9E4FB;
-    --color-tertiary-darker: #1a305e;
-    --color-accent-darker: #b27096;
+    --color-tertiary-darker: #90b300;
     --color-tertiary-40: #D2EC66;
     --color-tertiary-60: #E1F399;
     --color-tertiary-80: #F0F9CC;
+    --color-accent-darker: #b27096;
     --color-accent-40: #E5A3C9;
     --color-accent-60: #ECBAD6;
     --color-accent-80: #F2D1E4;
@@ -99,19 +100,19 @@ h {
 /* Target all hyperlinks */
 
 a {
-    color: var(--color-tertiary);
+    color: var(--color-digital-blue);
   }
 
   /* Keep the link color when hovered over */
 
   a:hover {
-    color: var(--color-tertiary);
+    color: var(--color-secondary-hover);
   }
 
   /* Change link color when visited */
   
   a:visited {
-    color: var(--color-tertiary-darker);
+    color: var(--color-secondary-darker);
   }
 
 mark {
@@ -468,17 +469,15 @@ details:not([open]) > .socratic-summary:hover::after {
     line-height: 1.33;
 }
 
-.back {
-    p {
+.back p {
     padding: 20px;
     margin: 0;
     line-height: 1.33;
     text-align: left;
-    }
+}
 
-    div {
+.back div {
       padding: 20px;
-    }
 }
 
 .front p {
@@ -711,7 +710,7 @@ details:not([open]) > .socratic-summary:hover::after {
         height: 20px;
         width: 100%;
         opacity: 0;
-        color: var(--color-primary);
+        color: var(--color-digital-blue);
         will-change: transform;
         transform: scale(.1);
         transition: all .3s ease;
@@ -749,10 +748,11 @@ details:not([open]) > .socratic-summary:hover::after {
         border-radius: 80px;
         font-family: var(--font-family);
         font-size: 14px;
+        font-weight: 600;
         text-align: center;
         line-height: 50px;
-        color: var(--color-light);
-        background-color: var(--color-primary);
+        color: var(--color-primary);
+        background-color: var(--color-orange);
         padding: 0 18px;
         transition: all 1.2s ease;
     }
@@ -782,10 +782,7 @@ details:not([open]) > .socratic-summary:hover::after {
     will-change: transform;
     transition: all .2s ease-in-out;
     color: var(--color-light);
-    background-image: 
-        linear-gradient(to bottom, var(--color-light), var(--color-primary)),
-        linear-gradient(to bottom, var(--color-secondary), var(--color-secondary));
-    background-blend-mode: soft-light, normal;
+    background-color: var(--color-digital-blue);
     font-family: var(--font-family);
     font-size: 14px;
     font-weight: 600;
@@ -806,13 +803,11 @@ details:not([open]) > .socratic-summary:hover::after {
     padding: 0 5px;
     will-change: transform;
     transition: all 0.2s ease-in-out;
-    color: #ffffff;
-    background-image: 
-        linear-gradient(to bottom, var(--color-light), var(--color-primary)),
-        linear-gradient(to bottom, var(--color-primary), var(--color-primary));
-    background-blend-mode: soft-light, normal;
+    color: var(--color-primary);
+    background-color: var(--color-orange);
     font-family: var(--font-family);
     font-size: 14px;
+    font-weight: 600;
     text-align: center;
     outline: none;
     border: none;
@@ -1093,59 +1088,576 @@ details:not([open]) > .socratic-summary:hover::after {
   font-size: 20px;
   }
 
+  .week-intro {
+    --wi-u: calc(100cqw / 1920);                        /* 1 Rive unit */
+    --wi-stroke: calc(5 * var(--wi-u));                 /* Rive stroke width */
+    --wi-bleed: calc(-2.5 * var(--wi-u));               /* half stroke */
+    --wi-edge: calc(35 * var(--wi-u));                  /* artboard side padding */
+    --wi-edge-stroked: calc(32.5 * var(--wi-u));        /* edge minus half stroke */
+    --wi-radius-sm: calc(32.5 * var(--wi-u));           /* Rive radius 30 + half stroke */
+    --wi-radius-lg: calc(62.5 * var(--wi-u));           /* Rive radius 60 + half stroke */
+    --wi-line: 1.302;                                   /* DM Sans line height (992 + 310) / 1000 */
 
-  /* Consultant message left */
-.avatar-callout {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-  background-color: var(--color-light-background);
-  border-left: 10px solid var(--color-accent);
-  border-radius: 6px;
-  padding: 20px;
-  margin: 1.5em 0;
-  color: var(--color-primary);
-}
-.avatar-image {
-  width: 80px;
-  height: 80px;
-  background-image: var(--avatar-img);
-  background-size: cover;
-  background-position: center;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.avatar-text {
-  flex: 1;
-  line-height: 1.5;
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+    color: var(--color-primary, #103049);
+    font-family: var(--font-family, 'DM Sans', sans-serif);
+    font-variation-settings: "opsz" 14;                 /* same optical size Rive uses */
+    line-height: var(--wi-line);
 }
 
-/* Consultant message right */
-.avatar-callout-right {
-  display: flex;
-  flex-direction: row-reverse; /* Swap image and text order */
-  align-items: flex-start;
-  gap: 20px;
-  background-color: var(--color-light-background);
-  border-right: 10px solid var(--color-accent); /* Accent on the right */
-  border-radius: 6px;
-  padding: 20px;
-  margin: 1.5em 0;
-  font-family: var(--font-family);
-  color: var(--color-primary);
+/* artboard top and bottom padding (35) */
+.week-intro::before,
+.week-intro::after {
+    content: "";
+    display: block;
+    flex: none;
+    height: calc(35 * var(--wi-u));
 }
 
-.avatar-callout-right .avatar-image {
-  width: 80px;
-  height: 80px;
-  background-image: var(--avatar-img);
-  background-size: cover;
-  background-position: center;
-  border-radius: 50%;
-  flex-shrink: 0;
+/* fallback for browsers without container query units */
+@supports not (width: 1cqw) {
+    .week-intro { --wi-u: calc(100vw / 1920); }
 }
-.avatar-callout-right .avatar-text {
-  flex: 1;
-  line-height: 1.5;
-  text-align: right; /* Align text to match avatar position */
+
+.week-intro strong,
+.week-intro b {
+    font-weight: 700;
+}
+
+/* ---- Overview Body Text 2 (white text panel under the banner) ---- */
+.overview-body-text {
+    flex: none;
+    box-sizing: border-box;
+    margin: var(--wi-bleed) var(--wi-edge-stroked);
+    padding: calc(22.5 * var(--wi-u)) calc(42.5 * var(--wi-u));   /* Rive 20 / 40 + half stroke */
+    box-shadow: inset 0 0 0 var(--wi-stroke) var(--color-primary, #103049);
+    border-radius: 0 0 var(--wi-radius-lg) var(--wi-radius-lg);
+    background: var(--color-light, #ffffff);
+    color: var(--color-primary, #103049);
+    font-weight: 400;
+    text-align: center;
+}
+
+/* ---- "Topics for This Week" / "Topics for This Module" title ---- */
+.topics-title {
+    flex: none;
+    box-sizing: border-box;
+    margin: calc(50 * var(--wi-u)) var(--wi-edge) 0;
+    padding: calc(20 * var(--wi-u)) calc(20 * var(--wi-u));
+    color: var(--color-primary);
+    font-size: calc(70 * var(--wi-u));
+    font-weight: 700;
+    line-height: var(--wi-line);
+    text-align: center;
+}
+
+/* ---- Topic card: duplicate one .topic-section per topic ---- */
+.topic-section {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    margin: calc(40 * var(--wi-u)) var(--wi-edge) 0;    /* 40 gap between title / cards */
+}
+
+.topic-header {
+    box-sizing: border-box;
+    margin: var(--wi-bleed);
+    padding: calc(22.5 * var(--wi-u)) calc(42.5 * var(--wi-u));   /* Rive 20 / 40 + half stroke */
+    box-shadow: inset 0 0 0 var(--wi-stroke) var(--color-topic-border);
+    border-radius: var(--wi-radius-lg) var(--wi-radius-lg) 0 0;
+    background: var(--color-primary);
+    color: var(--color-tertiary);
+    font-family: var(--font-family, 'DM Sans', sans-serif);
+    font-size: calc(40 * var(--wi-u));
+    font-weight: 700;
+    line-height: var(--wi-line);
+    text-align: left;
+}
+
+.topic-body {
+    box-sizing: border-box;
+    margin: var(--wi-bleed);
+    padding: calc(42.5 * var(--wi-u));                             /* Rive 40 + half stroke */
+    box-shadow: inset 0 0 0 var(--wi-stroke) var(--color-topic-border);
+    border-radius: 0 0 var(--wi-radius-lg) var(--wi-radius-lg);
+    background: var(--color-light, #ffffff);
+    color: var(--color-primary);
+    font-weight: 400;
+    line-height: var(--wi-line);
+    text-align: left;
+}
+
+.topic-body > :first-child { margin-top: 0; }
+.topic-body > :last-child  { margin-bottom: 0; }
+
+/* The platform editor sometimes wraps heading/panel text in <p> tags, and
+   Bootstrap gives every <p> a 1rem (14px) bottom margin. Strip those margins
+   so the text stays vertically centred. */
+.topic-header > *,
+.topics-title > * {
+    margin: 0;
+}
+
+.overview-body-text > :first-child { margin-top: 0; }
+.overview-body-text > :last-child  { margin-bottom: 0; }
+
+.two-column-grid {
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 20px;
+}
+
+.three-column-grid {
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 20px;
+}
+
+.four-column-grid {
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 20px;
+}
+
+.five-column-grid {
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 20px;
+}
+
+/* Switch to two columns on tablets */
+@media (max-width: 768px) {
+    .three-column-grid,
+    .four-column-grid,
+    .five-column-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Switch to a single column on mobile */
+@media (max-width: 480px) {
+    .two-column-grid,
+    .three-column-grid,
+    .four-column-grid,
+    .five-column-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 1fr;
+    }
+}
+
+/* Colored Callout boxes for content */
+
+/* Blue callout box */
+
+.callout-blue {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-light-background);
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.callout-blue::before {
+    content: '';
+    width: 10px;
+    height: 100%;
+    background-color: var(--color-secondary);
+    position: absolute;
+    top: 0;
+}
+
+.callout-blue-content {
+    flex: 1; /* Allow text to grow to fill remaining space */
+    padding: 20px; /* Add padding to separate text from image */
+    padding-left: 30px;
+}
+
+/* Pink callout box */
+
+.callout-pink {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-light-background);
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.callout-pink::before {
+    content: '';
+    width: 10px;
+    height: 100%;
+    background-color: var(--color-accent);
+    position: absolute;
+    top: 0;
+}
+
+.callout-pink-content {
+    flex: 1; /* Allow text to grow to fill remaining space */
+    padding: 20px; /* Add padding to separate text from image */
+    padding-left: 30px;
+}
+
+/* Green callout box */
+
+.callout-green {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-light-background);
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.callout-green::before {
+    content: '';
+    width: 10px;
+    height: 100%;
+    background-color: var(--color-tertiary);
+    position: absolute;
+    top: 0;
+}
+
+.callout-green-content {
+    flex: 1; /* Allow text to grow to fill remaining space */
+    padding: 20px; /* Add padding to separate text from image */
+    padding-left: 30px;
+}
+
+/* Navy callout box */
+
+.callout-navy {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-light-background);
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.callout-navy::before {
+    content: '';
+    width: 10px;
+    height: 100%;
+    background-color: var(--color-primary);
+    position: absolute;
+    top: 0;
+}
+
+.callout-navy-content {
+    flex: 1; /* Allow text to grow to fill remaining space */
+    padding: 20px; /* Add padding to separate text from image */
+    padding-left: 30px;
+}
+
+/* Colored Accent boxes for content */
+
+/* Blue accent box */
+
+.accent-blue {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-secondary-80);
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.accent-blue::before {
+    content: '';
+    width: 10px;
+    height: 100%;
+    background-color: var(--color-secondary);
+    position: absolute;
+    top: 0;
+}
+
+.accent-blue-content {
+    flex: 1; /* Allow text to grow to fill remaining space */
+    padding: 20px; /* Add padding to separate text from image */
+    padding-left: 30px;
+}
+
+/* Pink accent box */
+
+.accent-pink {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-accent-80);
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.accent-pink::before {
+    content: '';
+    width: 10px;
+    height: 100%;
+    background-color: var(--color-accent);
+    position: absolute;
+    top: 0;
+}
+
+.accent-pink-content {
+    flex: 1; /* Allow text to grow to fill remaining space */
+    padding: 20px; /* Add padding to separate text from image */
+    padding-left: 30px;
+}
+
+/* Green accent box */
+
+.accent-green {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-tertiary-80);
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.accent-green::before {
+    content: '';
+    width: 10px;
+    height: 100%;
+    background-color: var(--color-tertiary);
+    position: absolute;
+    top: 0;
+}
+
+.accent-green-content {
+    flex: 1; /* Allow text to grow to fill remaining space */
+    padding: 20px; /* Add padding to separate text from image */
+    padding-left: 30px;
+}
+
+/* Navy accent box */
+
+.accent-navy {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-primary-80);
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.accent-navy::before {
+    content: '';
+    width: 10px;
+    height: 100%;
+    background-color: var(--color-primary);
+    position: absolute;
+    top: 0;
+}
+
+.accent-navy-content {
+    flex: 1; /* Allow text to grow to fill remaining space */
+    padding: 20px; /* Add padding to separate text from image */
+    padding-left: 30px;
+}
+
+
+/* Colored content boxes for content */
+
+.bluebox-element {
+    background-color: var(--color-secondary-80);
+    padding: 20px;
+    text-align: left;
+    border: 3px solid var(--color-secondary);
+    border-radius: 5px;
+}
+
+.bluebox-element h {
+    color: var(--color-secondary);
+}
+
+.pinkbox-element {
+    background-color: var(--color-accent-80);
+    padding: 20px;
+    text-align: left;
+    border: 3px solid var(--color-accent);
+    border-radius: 5px;
+}
+
+.pinkbox-element h {
+    color: var(--color-accent-darker);
+}
+
+.greenbox-element {
+    background-color: var(--color-tertiary-80);
+    padding: 20px;
+    text-align: left;
+    border: 3px solid var(--color-tertiary);
+    border-radius: 5px;
+}
+
+.greenbox-element h {
+    color: var(--color-tertiary-darker);
+}
+
+.navybox-element {
+    background-color: var(--color-primary-80);
+    padding: 20px;
+    text-align: left;
+    border: 3px solid var(--color-primary);
+    border-radius: 5px;
+}
+
+.navybox-element h {
+    color: var(--color-primary);
+}
+
+/* H5P Embed Container Styling */
+
+.h5p-task {
+    border-radius: 10px;
+    background-color: var(--color-primary);
+    overflow: hidden;
+    margin: 24px 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.h5p-task-accent {
+    height: 6px;
+    background-color: var(--color-tertiary);
+}
+
+.h5p-task-content {
+    padding: 20px;
+}
+
+.h5p-task-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--color-tertiary);
+    margin-bottom: 10px;
+}
+
+.h5p-task-instructions {
+    color: #ffffff;
+}
+
+.h5p-task-embed {
+    background-color: var(--color-light);
+    border-radius: 8px;
+    padding: 12px;
+    color: var(--color-primary);
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Make H5P iframes responsive */
+.h5p-task-embed iframe {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    border: 0;
+    box-sizing: border-box;
+}
+
+/* Prevent embedded H5P content from forcing horizontal scrolling */
+.h5p-task-embed > * {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+    .h5p-task-content {
+        padding: 16px;
+    }
+
+    .h5p-task-embed {
+        padding: 8px;
+    }
+}
+
+/* Filing tabs box element */
+
+.tabs-element {
+    display: flex;
+    flex-wrap: wrap;
+    position: relative;
+    margin: 20px 0;
+}
+.tab-radio {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+.tab-label {
+    order: 1;
+    padding: 12px 20px;
+    margin-right: 4px;
+    cursor: pointer;
+    background-color: var(--color-primary-80);
+    color: var(--color-primary);
+    font-weight: bold;
+    border-radius: 8px 8px 0 0;
+    transition: background-color 0.2s ease-in-out;
+    line-height: 1.33;
+}
+.tab-label:hover {
+    background-color: var(--color-primary-60);
+}
+.tab-radio:checked + .tab-label {
+    background-color: var(--color-primary);
+    color: var(--color-light);
+}
+.tab-radio:focus-visible + .tab-label {
+    outline: 3px solid var(--color-tertiary);
+    outline-offset: 2px;
+}
+.tab-panel {
+    order: 99;
+    display: none;
+    width: 100%;
+    padding: 20px;
+    background-color: var(--color-light);
+    border: 3px solid var(--color-primary);
+    border-radius: 0 5px 5px 5px;
+    line-height: 1.33;
+}
+.tab-panel p {
+    margin: 0 0 10px;
+}
+.tab-panel p:last-child {
+    margin-bottom: 0;
+}
+.tab-panel h {
+    margin-top: 14px;
+    margin-bottom: 4px;
+}
+.tab-panel h:first-child {
+    margin-top: 0;
+}
+.tab-radio:checked + .tab-label + .tab-panel {
+    display: block;
+}
+@media (max-width: 480px) {
+    .tab-label {
+        width: 100%;
+        border-radius: 5px;
+        margin-bottom: 4px;
+        text-align: center;
+    }
+    .tab-panel {
+        border-radius: 5px;
+    }
 }

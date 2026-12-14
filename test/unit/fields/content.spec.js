@@ -6,6 +6,14 @@ import { BuilderState } from "../../../builder/src/builder-state.js";
 import { DESIGNER_FIELD_TYPES, DISPLAY_ONLY_FIELD_TYPES } from "../../../src/fields/index.js";
 
 describe("Content", () => {
+  it("preserves FIT element classes and custom heading tags", () => {
+    const html = repairContentHtmlSpacing('<div class="callout"><div class="callout-content"><h>Heading</h><br>Text.</div></div><details open><summary class="task-summary">Task</summary><div class="text-segment">Body</div></details>');
+    expect(html).toContain('class="callout"');
+    expect(html).toContain('class="callout-content"');
+    expect(html).toContain('<h>Heading</h>');
+    expect(html).toContain('class="task-summary"');
+  });
+
   it("preserves formatted text through published HTML and reconstruction", () => {
     const html = '<p>Hello <strong>bold</strong> &amp; &lt;safe&gt; text.</p>';
     const config = { id: "book", title: "Book", worksheets: [{ id: "w", title: "Worksheet", sections: [{ id: "s", title: "Section", fields: [{ id: "c", type: "content", html }] }] }] };

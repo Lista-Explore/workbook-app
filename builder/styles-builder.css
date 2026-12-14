@@ -992,3 +992,7 @@ input.builder-section-title-input:focus {
   display: inline-flex;
   gap: 0.25em;
 }
+.builder-fit-element-select {
+    min-width: 15rem;
+    max-width: 100%;
+}
